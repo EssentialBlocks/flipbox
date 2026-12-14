@@ -68,18 +68,41 @@ class Flipbox_Helper
                 true
             );
 
-            wp_localize_script('eb-flipbox-blocks-controls-util', 'EssentialBlocksLocalize', array(
-                'eb_wp_version' => (float) get_bloginfo('version'),
-                'rest_rootURL' => get_rest_url(),
-				'fontAwesome' => "true"
+            /**
+             * `FlipboxLocalize`, not `EssentialBlocksLocalize`.
+             *
+             * wp_localize_script() prints a plain global `var`. Every Essential
+             * Blocks plugin printed the same name, so whichever printed last
+             * replaced everyone else's data, and the bundles read it at render
+             * time; a last printer without `responsiveBreakpoints` turned every
+             * plugin's editor media queries into `max-width: undefinedpx`.
+             *
+             * The build maps the free `EssentialBlocksLocalize` /
+             * `eb_conditional_localize` references in dist/modules.js onto these
+             * names (config/localize.js, config/modules.webpack.config.js).
+             */
+            wp_localize_script('eb-flipbox-blocks-controls-util', 'FlipboxLocalize', array(
+                // Kept as a float: helpers compare it numerically (`eb_wp_version >= 5.8`).
+                'eb_wp_version'         => (float) get_bloginfo('version'),
+                'eb_wp_version_string'  => get_bloginfo('version'),
+                'rest_rootURL'          => get_rest_url(),
+                'eb_plugins_url'        => EB_FLIPBOX_BLOCKS_ADMIN_URL,
+                'ajax_url'              => admin_url('admin-ajax.php'),
+                'responsiveBreakpoints' => self::get_responsive_breakpoints(),
+                'googleFont'            => 'true',
+                'fontAwesome'           => 'true',
+                'is_pro_active'         => 'false',
+                // Destructured / indexed without an optional chain by the controls.
+                'all_blocks'            => (object) array(),
+                'all_blocks_default'    => (object) array(),
             ));
 
             if ($hook == 'post-new.php' || $hook == 'post.php') {
-                wp_localize_script('eb-flipbox-blocks-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('eb-flipbox-blocks-controls-util', 'FlipboxConditionalLocalize', array(
                     'editor_type' => 'edit-post'
                 ));
             } else if ($hook == 'site-editor.php') {
-                wp_localize_script('eb-flipbox-blocks-controls-util', 'eb_conditional_localize', array(
+                wp_localize_script('eb-flipbox-blocks-controls-util', 'FlipboxConditionalLocalize', array(
                     'editor_type' => 'edit-site'
                 ));
             }
