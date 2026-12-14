@@ -119,6 +119,16 @@
 		z-index: 5;
 		transform: none;
 	}
+
+	// Fade shows the back only on :hover; in click mode the class frontend.js
+	// toggles is the flipped state, so it has to show the back on its own.
+	.fade .eb-flipbox-front {
+		opacity: 0;
+	}
+
+	.fade .eb-flipbox-back {
+		opacity: 1;
+	}
 }
 
 .eb-flipbox-container:not(.eb-click-mode) {
