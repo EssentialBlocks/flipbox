@@ -149,10 +149,13 @@ const Inspector = ({ attributes, setAttributes }) => {
 
 	// Other plugins can add modes through this filter. With only Hover and Click the
 	// mode is a simple "Flip on Click" toggle; with any other mode keep the dropdown.
-	const flipModes = applyFilters("eb_flipbox_modes", FLIP_MODE);
-	const hasCustomModes = flipModes.some(
-		(mode) => mode.value !== "hover" && mode.value !== "click"
-	);
+	const filteredModes = applyFilters("eb_flipbox_modes", FLIP_MODE);
+	const flipModes = Array.isArray(filteredModes) ? filteredModes : FLIP_MODE;
+	// A saved custom mode whose plugin is gone also keeps the dropdown, so the stored
+	// value stays visible instead of reading as "off" (save() treats it as click).
+	const hasCustomModes =
+		(flipMode && !["hover", "click"].includes(flipMode)) ||
+		flipModes.some((mode) => mode.value !== "hover" && mode.value !== "click");
 
 	const resRequiredProps = {
 		setAttributes,
