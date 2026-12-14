@@ -118,9 +118,18 @@ function create_block_flipbox_block_init() {
         EB_FLIPBOX_BLOCKS_VERSION
     );
 
+    /**
+     * Font Awesome 6.5.1 under this plugin's own handle.
+     *
+     * `fontawesome-frontend-css` is registered by several Essential Blocks
+     * plugins from their own copies (some ship Font Awesome 5), and
+     * wp_register_style() keeps only the first. Depending on the shared name made
+     * this block's icons whatever version won the load order, so FA6-only icons
+     * the picker offers drew as blank space.
+     */
     $fontawesome_css = 'assets/css/fontawesome/css/all.min.css';
     wp_register_style(
-        'fontawesome-frontend-css',
+        'flipbox-fontawesome',
         plugins_url( $fontawesome_css, __FILE__ ),
         [],
         EB_FLIPBOX_BLOCKS_VERSION
@@ -134,7 +143,7 @@ function create_block_flipbox_block_init() {
     wp_register_style(
         'eb-flipbox-block-frontend-style',
         $style_css,
-        ['fontawesome-frontend-css', 'essential-blocks-animation'],
+        ['flipbox-fontawesome', 'essential-blocks-animation'],
         $style_css_ver
     );
 

@@ -118,12 +118,49 @@ class Flipbox_Helper
             wp_enqueue_style(
                 'flipbox-controls-css',
                 EB_FLIPBOX_BLOCKS_ADMIN_URL . '/dist/modules.css',
-                array('essential-blocks-iconpicker-css','fontawesome-frontend-css'),
+                array('essential-blocks-iconpicker-css', 'flipbox-fontawesome'),
                 $controls_dependencies['version'],
                 'all'
             );
         }
     }
+    /**
+     * Responsive breakpoints handed to the editor controls.
+     *
+     * Defaults match the frontend style handler (tablet 1024, mobile 767). If
+     * Essential Blocks saved custom breakpoints, use those instead.
+     *
+     * @return array{tablet:int,mobile:int}
+     */
+    public static function get_responsive_breakpoints()
+    {
+        $breakpoints = array(
+            'tablet' => 1024,
+            'mobile' => 767,
+        );
+
+        $eb_settings = get_option('eb_settings', array());
+        if (!is_array($eb_settings) || empty($eb_settings['responsiveBreakpoints'])) {
+            return $breakpoints;
+        }
+
+        $saved = $eb_settings['responsiveBreakpoints'];
+        if (is_string($saved)) {
+            $saved = json_decode(html_entity_decode(stripslashes($saved)), true);
+        }
+        if (!is_array($saved)) {
+            return $breakpoints;
+        }
+
+        foreach (array('tablet', 'mobile') as $device) {
+            if (isset($saved[$device]) && is_numeric($saved[$device]) && (int) $saved[$device] > 0) {
+                $breakpoints[$device] = (int) $saved[$device];
+            }
+        }
+
+        return $breakpoints;
+    }
+
     public static function get_block_register_path($blockname, $blockPath)
     {
         // version_compare(), never a float cast: (float) "5.10" is 5.1 and (float) "7.0.3"
