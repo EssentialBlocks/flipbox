@@ -1,6 +1,6 @@
 {
 	"name": "flipbox-block",
-	"version": "1.4.3",
+	"version": "1.4.4",
 	"description": "Deliver your content beautifully to grab attention with an animated Flipbox block.",
 	"author": "WPDeveloper",
 	"license": "GPL-2.0-or-later",
@@ -9,7 +9,8 @@
 		"node": ">=20"
 	},
 	"scripts": {
-		"build": "wp-scripts build",
+		"build": "wp-scripts build && npm run build:controls",
+		"build:controls": "cd controls && ./node_modules/.bin/wp-scripts build --config ../config/modules.webpack.config.js",
 		"format:js": "wp-scripts format-js",
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
