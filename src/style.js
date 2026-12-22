@@ -54,6 +54,16 @@ const {
 	StyleComponent
 } = window.EBFlipboxControls;
 
+// A hover "Fill" colour only sets `background-color`. When the normal state is a
+// gradient or an image, its `background-image` stays on top of that colour, so the
+// hover colour is never seen. Clear the image on hover when a hover colour is set.
+const withHoverImageReset = (hoverStyles) =>
+	hoverStyles &&
+	/background-color/.test(hoverStyles) &&
+	!/background-image/.test(hoverStyles)
+		? `${hoverStyles} background-image: none;`
+		: hoverStyles;
+
 export default function Style(props) {
 	const getFlexAlign = (align) => {
 		switch (align) {
@@ -99,6 +109,9 @@ export default function Style(props) {
 		align,
 		classHook,
 	} = attributes;
+
+	// Fade honours the Transition Speed setting like the flip types do (default 0.6s).
+	const fadeDuration = transitionSpeed ? transitionSpeed / 1000 : 0.6;
 
 	// Default colors
 	const deafultFrontTitleColor = "#ffffff";
@@ -731,12 +744,12 @@ export default function Style(props) {
 			height: auto;
 			width: 100%;
 			z-index: 1;
-			transition: ${flipType === "fade" ? "opacity 0.6s, " : ""
+			transition: ${flipType === "fade" ? `opacity ${fadeDuration}s, ` : ""
 		}${frontBgTransitionStyle}, ${bdShadowTransitionStyle};
 		}
 
 		.eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-front:hover {
-			${frontHoverBackgroundStylesDesktop}
+			${withHoverImageReset(frontHoverBackgroundStylesDesktop)}
 			${bdShadowStylesHoverDesktop}
 		}
 
@@ -770,7 +783,7 @@ export default function Style(props) {
 		 }
 
 		.eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-front:hover {
-			${frontHoverBackgroundStylesTab}
+			${withHoverImageReset(frontHoverBackgroundStylesTab)}
 			${bdShadowStylesHoverTab}
 		}
 
@@ -793,7 +806,7 @@ export default function Style(props) {
 		 }
 
 		.eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-front:hover {
-			${frontHoverBackgroundStylesMobile}
+			${withHoverImageReset(frontHoverBackgroundStylesMobile)}
 			${bdShadowStylesHoverMobile}
 		}
 
@@ -922,7 +935,7 @@ export default function Style(props) {
 			flipType === "fade") &&
 			"none")
 		};
-		transition: ${flipType === "fade" ? "opacity 0.6s, " : ""
+		transition: ${flipType === "fade" ? `opacity ${fadeDuration}s, ` : ""
 		}${backBgTransitionStyle}, ${bdShadowTransitionStyle};
 		 cursor: ${linkType === "box" && link ? "pointer" : "default"};
 		 ${isHover && (flipType === "zoom-in" || flipType === "zoom-out")
@@ -932,7 +945,7 @@ export default function Style(props) {
 	 }
 
 	 .eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-back:hover {
-		${backHoverBackgroundStylesDesktop}
+		${withHoverImageReset(backHoverBackgroundStylesDesktop)}
 		${bdShadowStylesHoverDesktop}
 	 }
 
@@ -969,7 +982,7 @@ export default function Style(props) {
 		 }
 
 		 .eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-back:hover {
-			${backHoverBackgroundStylesTab}
+			${withHoverImageReset(backHoverBackgroundStylesTab)}
 			${bdShadowStylesHoverTab}
 		 }
 
@@ -993,7 +1006,7 @@ export default function Style(props) {
 		 }
 
 		 .eb-flipbox-container.${blockId} .eb-flipper .eb-flipbox-back:hover {
-			${backHoverBackgroundStylesMobile}
+			${withHoverImageReset(backHoverBackgroundStylesMobile)}
 			${bdShadowStylesHoverMobile}
 		 }
 

@@ -4,7 +4,7 @@
  * Plugin Name:     Flipbox
  * Plugin URI:         https://essential-blocks.com
  * Description:     Deliver your content beautifully to grab attention with an animated Flipbox block.
- * Version:         1.4.3
+ * Version:         1.4.4
  * Author:          WPDeveloper
  * Author URI:         https://wpdeveloper.net
  * License:         GPL-2.0-or-later
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 if ( ! defined( 'EB_FLIPBOX_BLOCKS_VERSION' ) ) {
-    define( 'EB_FLIPBOX_BLOCKS_VERSION', '1.4.3' );
+    define( 'EB_FLIPBOX_BLOCKS_VERSION', '1.4.4' );
 }
 if ( ! defined( 'EB_FLIPBOX_BLOCKS_ADMIN_URL' ) ) {
     define( 'EB_FLIPBOX_BLOCKS_ADMIN_URL', plugin_dir_url( __FILE__ ) );
@@ -118,9 +118,18 @@ function create_block_flipbox_block_init() {
         EB_FLIPBOX_BLOCKS_VERSION
     );
 
+    /**
+     * Font Awesome 6.5.1 under this plugin's own handle.
+     *
+     * `fontawesome-frontend-css` is registered by several Essential Blocks
+     * plugins from their own copies (some ship Font Awesome 5), and
+     * wp_register_style() keeps only the first. Depending on the shared name made
+     * this block's icons whatever version won the load order, so FA6-only icons
+     * the picker offers drew as blank space.
+     */
     $fontawesome_css = 'assets/css/fontawesome/css/all.min.css';
     wp_register_style(
-        'fontawesome-frontend-css',
+        'flipbox-fontawesome',
         plugins_url( $fontawesome_css, __FILE__ ),
         [],
         EB_FLIPBOX_BLOCKS_VERSION
@@ -134,7 +143,7 @@ function create_block_flipbox_block_init() {
     wp_register_style(
         'eb-flipbox-block-frontend-style',
         $style_css,
-        ['fontawesome-frontend-css', 'essential-blocks-animation'],
+        ['flipbox-fontawesome', 'essential-blocks-animation'],
         $style_css_ver
     );
 
